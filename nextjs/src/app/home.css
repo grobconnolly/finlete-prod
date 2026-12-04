@@ -40,8 +40,8 @@ button{font:inherit;color:inherit}
 .hero{position:relative;background:var(--ink);color:var(--text-on-dark);overflow:hidden;border-bottom:1px solid var(--rule-on-dark)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-7);align-items:center;min-height:clamp(560px,86vh,760px)}
 .hero-copy{display:grid;gap:var(--s-5);padding:var(--s-8) 0}
-.hero-label{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-micro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-500)}
-.hero-label::before{content:"";width:18px;height:3px;background:var(--green-500);transform:skewX(calc(-1 * var(--slash-angle)))}
+.hero-label{display:inline-flex;align-items:flex-start;gap:8px;font-size:var(--fs-micro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-500)}
+.hero-label::before{content:"";flex:none;margin-top:.62em;width:18px;height:3px;background:var(--green-500);transform:skewX(calc(-1 * var(--slash-angle)))}
 .hero-copy .lead{max-width:48ch;color:var(--text-on-dark)}
 .hero-source{font-size:var(--fs-small);color:var(--text-muted-on-dark);margin-top:calc(-1 * var(--s-3))}
 .hero-actions{display:flex;flex-wrap:wrap;gap:var(--s-3)}
