@@ -136,8 +136,8 @@ export const PRESS_LOGOS: Logo[] = [
 ];
 
 /**
- * Simulator: three prospects from the 2008 Baseball America Top 100 and their
- * career MLB pay (Spotrac). Pending legal sign-off.
+ * Simulator terms: the assumed deal. The players and their pay by
+ * season are in simClass.ts. Pending legal sign-off.
  */
 export const SIM = {
   sharePrice: 1.0,
@@ -149,11 +149,6 @@ export const SIM = {
   pctPerAgreement: 0.01,
   sharesPerAgreement: 100_000,
   managementFee: 0.1,
-  prospects: [
-    { name: "Max Scherzer", rank: 66, careerPay: 360_149_999, careerLabel: "$360.1M" },
-    { name: "Gio Gonzalez", rank: 26, careerPay: 65_356_344, careerLabel: "$65.4M" },
-    { name: "Chuck Lofgren", rank: 71, careerPay: 0, careerLabel: "$0" },
-  ],
 } as const;
 
 export const PLAYER_FACTS = [
