@@ -213,7 +213,7 @@ export function Simulator() {
 
           <div className="simy" id={chartId} ref={chart}>
             <div className="simy-top">
-              <h3>Your payout each year: {sel.name}</h3>
+              <h3>Your hypothetical payout each year: {sel.name}</h3>
               {sel.owed > 0 && (
                 <p className="simy-key" aria-hidden="true">
                   <span>
