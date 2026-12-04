@@ -397,9 +397,8 @@ details[open]>summary svg{transform:rotate(45deg)}
 
 /* how it works: three steps on one line, then the two endings at equal weight */
 .hw-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-6)}
-.hw-step{position:relative;display:grid;gap:var(--s-4);align-content:start}
-.hw-n{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;background:var(--green-500);color:var(--ink);font-weight:800;font-stretch:112%;font-size:var(--fs-lead);display:inline-flex;align-items:center;justify-content:center}
-.hw-step:not(:last-child)::before{content:"";position:absolute;top:19px;left:52px;right:calc(-1 * var(--s-6) + 12px);height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px);animation:mflow-x .7s linear infinite}
+.hw-step{display:grid;gap:var(--s-3);align-content:start;border-top:2px solid var(--ink);padding-top:var(--s-4)}
+.hw-n{font-weight:900;font-stretch:125%;font-size:44px;line-height:1;letter-spacing:-.04em;color:var(--green-700)}
 .hw-step h3{margin:0;font-size:var(--fs-h3);font-weight:700;font-stretch:110%;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
 .hw-step p{margin:var(--s-2) 0 0;color:var(--text-muted);max-width:34ch}
 .hw-ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4);margin-top:var(--s-7)}
@@ -429,16 +428,14 @@ details[open]>summary svg{transform:rotate(45deg)}
 .hw-note{margin:var(--s-4) 0 0;font-size:var(--fs-small);color:var(--text-muted)}
 @media(max-width:860px){
 .hw-steps{grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
-.hw-step{grid-template-columns:40px minmax(0,1fr);gap:var(--s-4)}
-.hw-step:not(:last-child)::before{top:46px;bottom:calc(-1 * var(--s-5) + 6px);left:19px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--ink) 0 8px,transparent 8px 14px);animation-name:mflow-y}
-.hw-step-text{padding-top:6px}
+.hw-step{grid-template-columns:40px minmax(0,1fr);gap:var(--s-3)}
+.hw-n{font-size:36px}
 .hw-step p{max-width:none}
 .hw-ends{grid-template-columns:minmax(0,1fr);margin-top:var(--s-6)}
 .hw-end{padding:var(--s-5)}
 .hw-end.win .btn{width:100%}
 .hw-more dl{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
 }
-@media(prefers-reduced-motion:reduce){.hw-step::before{animation:none}}
 #simulator{scroll-margin-top:var(--nav-h)}
 /* simulator: the four outcomes side by side, then the picked one year by year */
 .simx{display:grid;margin-bottom:var(--s-6);font-variant-numeric:tabular-nums}
