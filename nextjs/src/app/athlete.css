@@ -68,30 +68,43 @@
 @media(prefers-reduced-motion:reduce){.sticky-invest{transition:none}}
 
 /* terms */
-.terms .wrap{gap:var(--s-5)}
-.terms .section-head{margin-bottom:0}
+.terms{display:grid;gap:var(--s-5)}
 .scoreboard.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scoreboard.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.scoreboard.four .sb-num{font-size:clamp(1.5rem,3.2vw,2.5rem)}
 .scoreboard.six .sb-cell:nth-child(3){border-right:0}
 .scoreboard.six .sb-cell:nth-child(-n+3){border-bottom:1px solid var(--rule-strong)}
 .scoreboard.six .sb-num{font-size:clamp(1.5rem,3.2vw,2.5rem)}
 .terms-docs{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);margin:0;font-size:var(--fs-small)}
 .terms-docs a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 @media(max-width:760px){
-.scoreboard.six{grid-template-columns:repeat(2,minmax(0,1fr))}
-.scoreboard.six .sb-cell{border-right:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
-.scoreboard.six .sb-cell:nth-child(2n){border-right:0}
-.scoreboard.six .sb-cell:nth-last-child(-n+2){border-bottom:0}
-.scoreboard.six .sb-num{font-size:clamp(1.25rem,6vw,1.75rem);white-space:nowrap}
+.scoreboard.six,.scoreboard.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scoreboard.six .sb-cell,.scoreboard.four .sb-cell{border-right:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+.scoreboard.six .sb-cell:nth-child(2n),.scoreboard.four .sb-cell:nth-child(2n){border-right:0}
+.scoreboard.six .sb-cell:nth-last-child(-n+2),.scoreboard.four .sb-cell:nth-last-child(-n+2){border-bottom:0}
+.scoreboard.six .sb-num,.scoreboard.four .sb-num{font-size:clamp(1.25rem,6vw,1.75rem);white-space:nowrap}
 }
 
-/* how it works */
+/* how it works: the deal in short */
+.hiw .section-head{margin-bottom:var(--s-6)}
+.hiw .scoreboard{margin:0 0 var(--s-5)}
+.hiw .terms-docs{margin-top:var(--s-4)}
 .hiw-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin:0;padding:0;list-style:none}
 .hiw-steps li{border:1px solid var(--rule-strong);border-radius:var(--r-lg);background:var(--bg-soft);padding:var(--s-5);display:grid;gap:var(--s-3);align-content:start}
 .hiw-steps h3{margin:0;font-size:var(--fs-h3);font-weight:700;font-stretch:110%;line-height:1.2}
 .hiw-steps p{margin:0;color:var(--text-muted);font-size:var(--fs-body);line-height:1.5}
 .hiw-never{margin:var(--s-5) 0 0;display:flex;gap:var(--s-3);align-items:flex-start;max-width:80ch;font-size:var(--fs-body);line-height:1.5}
 .hiw-never .mrow-n{background:var(--ink);color:var(--white);flex:none}
-@media(max-width:860px){.hiw-steps{grid-template-columns:minmax(0,1fr)}}
+/* On phones the three steps are a tight numbered list, not three tall cards. */
+@media(max-width:860px){
+.hiw-steps{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--rule-strong)}
+.hiw-steps li{grid-template-columns:auto minmax(0,1fr);gap:var(--s-1) var(--s-3);padding:var(--s-4) 0;border:0;border-bottom:1px solid var(--rule-strong);border-radius:0;background:none}
+.hiw-steps .mrow-n{grid-row:1 / span 2;width:30px;height:30px;font-size:var(--fs-small)}
+.hiw-steps h3{font-size:var(--fs-lead);align-self:center}
+.hiw-steps p{grid-column:2;font-size:var(--fs-small)}
+.hiw-never{margin-top:var(--s-4)}
+.hiw-never .mrow-n{width:30px;height:30px}
+}
 
 /* illustration (reuses the homepage sim panel) */
 .sim-intro{margin:0 0 var(--s-5);font-size:var(--fs-body);color:var(--text-on-dark);max-width:60ch}
@@ -170,7 +183,7 @@
 .perk-list li{border:1px solid var(--rule-strong);border-radius:var(--r-lg);padding:var(--s-5);display:grid;gap:var(--s-2);align-content:start;position:relative;overflow:hidden}
 .perk-list li::before{content:"";position:absolute;top:0;left:0;width:48px;height:5px;background:var(--green-500);transform:skewX(calc(-1 * var(--slash-angle)));transform-origin:left}
 .perk-list .tier{font-size:var(--fs-micro);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green-700)}
-.perk-list h3{margin:0;font-size:var(--fs-h3);font-weight:700;font-stretch:110%}
+.perk-list h4{margin:0;font-size:var(--fs-h3);font-weight:700;font-stretch:110%}
 .perk-list p{margin:0;color:var(--text-muted);font-size:var(--fs-small);line-height:1.5}
 @media(max-width:960px){.perk-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.perk-list{grid-template-columns:minmax(0,1fr)}}
@@ -277,3 +290,24 @@
 .discuss-box{max-width:820px;min-height:260px}
 .discuss #disqus_thread{min-height:200px}
 .discuss .note.micro{max-width:820px}
+
+/* The details: reference sections as closed rows, so the page above stays short. */
+.details .section-head{margin-bottom:var(--s-5)}
+.folds{border-top:2px solid var(--ink)}
+.fold{border-bottom:1px solid var(--rule-strong);overflow:hidden;scroll-margin-top:calc(var(--nav-h) + var(--s-2))}
+.fold>summary{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);padding:var(--s-5) 0;transition:color var(--t-fast)}
+.fold>summary:focus-visible{outline:2px solid var(--green-500);outline-offset:-2px;border-radius:var(--r-sm)}
+.fold-text{display:grid;gap:var(--s-1);min-width:0}
+.fold-text h3{margin:0;font-size:var(--fs-h3);font-weight:700;font-stretch:110%;line-height:1.2;letter-spacing:-.01em}
+.fold-text span{font-size:var(--fs-small);line-height:1.4;color:var(--text-muted)}
+.fold>summary>svg{width:44px;height:44px;padding:11px;border:1px solid var(--rule-strong);border-radius:50%;color:var(--ink);transition:transform var(--t-fast),background-color var(--t-fast),border-color var(--t-fast)}
+@media(hover:hover){.fold>summary:hover h3{color:var(--green-700)}.fold>summary:hover>svg{border-color:var(--ink)}}
+.fold[open]>summary>svg{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.fold.animating>summary{pointer-events:none}
+.fold-body{padding:var(--s-2) 0 var(--s-7)}
+.fold-intro{margin:0 0 var(--s-5);font-size:var(--fs-body);line-height:1.5;color:var(--text-muted);max-width:64ch}
+.terms .fold-intro{margin-bottom:0}
+.fold .faq{display:block;max-width:820px}
+.fold .stats{margin-top:var(--s-6)}
+@media(max-width:960px){.fold .bio-photo{display:none}}
+@media(max-width:600px){.fold>summary{padding:var(--s-4) 0;gap:var(--s-3)}.fold-text h3{font-size:var(--fs-lead)}.fold>summary>svg{width:40px;height:40px;padding:10px}.fold-body{padding-bottom:var(--s-6)}}

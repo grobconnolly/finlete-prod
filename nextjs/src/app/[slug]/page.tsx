@@ -7,16 +7,12 @@ import { Nav } from "@/components/home/Nav";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { AthleteHero } from "@/components/athlete/AthleteHero";
 import { InvestBar } from "@/components/athlete/InvestBar";
-import { Terms } from "@/components/athlete/Terms";
 import { HowItWorks } from "@/components/athlete/HowItWorks";
 import { PayoutIllustration } from "@/components/athlete/PayoutIllustration";
-import { Bio } from "@/components/athlete/Bio";
 import { BundleMembers } from "@/components/athlete/BundleMembers";
 import { Statement } from "@/components/athlete/Statement";
 import { Videos } from "@/components/athlete/Videos";
-import { Spotlight } from "@/components/athlete/Spotlight";
-import { Perks } from "@/components/athlete/Perks";
-import { OfferingFaq } from "@/components/athlete/OfferingFaq";
+import { OfferingDetails } from "@/components/athlete/OfferingDetails";
 import { OfferingClose } from "@/components/athlete/OfferingClose";
 import { Discussion } from "@/components/athlete/Discussion";
 import { MeetRob } from "@/components/home/MeetRob";
@@ -57,16 +53,16 @@ export default async function AthletePage({ params }: Props) {
       <Nav />
       <main id="main">
         <AthleteHero a={a} />
-        {/* The athlete comes before the deal: most visitors stop in the first third of the page. */}
-        {a.bundle ? <BundleMembers a={a} /> : <Bio a={a} />}
-        {a.statement && <Statement a={a} />}
+        {/*
+          A short page: the athlete, the deal, what a stake would pay, and a person to ask.
+          Most visitors stop in the first third, so the reference material sits below, closed.
+        */}
         {a.videos?.length ? <Videos ids={a.videos} name={a.bundle ? "the bundle" : a.firstName} /> : null}
-        <Terms a={a} />
+        {a.statement && <Statement a={a} />}
+        {a.bundle && <BundleMembers a={a} />}
         <HowItWorks a={a} />
         {open && a.offering?.pctOfPay ? <PayoutIllustration a={a} /> : null}
-        {a.spotlight?.length ? <Spotlight a={a} /> : null}
-        {open && <Perks />}
-        <OfferingFaq a={a} />
+        <OfferingDetails a={a} />
         <MeetRob />
         {/* The public discussion runs while an offering is open. Funded deals have none. */}
         {open && <Discussion a={a} />}
