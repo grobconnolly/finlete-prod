@@ -10,7 +10,7 @@ export function AthleteHero({ a }: { a: Athlete }) {
   const cardStyle = a.photos.heroStyle === "card";
 
   return (
-    <section className={`hero on-dark ah${cardStyle ? " ah-card" : ""}`} id="top">
+    <section className={`hero on-dark ah${cardStyle ? " ah-card" : ""}${bundle ? " ah-bundle" : ""}`} id="top">
       <div className="wrap">
         <div className="ah-grid">
           <div className="ah-copy">
