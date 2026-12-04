@@ -75,7 +75,7 @@ export function MoneyFlow() {
               held, less a 10% management fee.
             </p>
             <a className="btn btn-primary" href="#simulator">
-              Try it with three 2008 prospects
+              Try it with three 2012 prospects
             </a>
           </div>
           <div className="hw-end lose">

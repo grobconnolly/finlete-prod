@@ -136,8 +136,8 @@ export const PRESS_LOGOS: Logo[] = [
 ];
 
 /**
- * Simulator terms: the assumed 2008 deal. The players and their pay by
- * season are in sim2008.ts. Pending legal sign-off.
+ * Simulator terms: the assumed deal. The players and their pay by
+ * season are in simClass.ts. Pending legal sign-off.
  */
 export const SIM = {
   sharePrice: 1.0,

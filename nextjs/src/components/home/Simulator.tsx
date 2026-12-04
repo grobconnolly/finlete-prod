@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { SIM } from "@/data/home";
-import { SIM_CLASS_CAREER_PAY, SIM_FIRST_YEAR, SIM_SCENARIOS, type SimScenario } from "@/data/sim2008";
+import { SIM_CLASS_CAREER_PAY, SIM_FIRST_YEAR, SIM_SCENARIOS, type SimScenario } from "@/data/simClass";
 import { rangePct, useAnimatedNumber } from "@/components/fx/useAnimatedNumber";
 
 const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
@@ -126,7 +126,7 @@ export function Simulator() {
       <div className="wrap">
         <div className="sim">
           <div className="sim-head">
-            <h2 className="h2">Investment simulator: it&apos;s 2008</h2>
+            <h2 className="h2">Investment simulator: it&apos;s {SIM_FIRST_YEAR}</h2>
             <span className="sim-tag">Illustration</span>
           </div>
           <p className="sim-intro">
@@ -274,11 +274,12 @@ export function Simulator() {
           <p className="sim-working sim-fine">
             Multiple (MOIC) is everything paid to you divided by what you put in. Yearly return (IRR)
             assumes you invest at the start of {SIM_FIRST_YEAR} and each season&apos;s payout arrives at
-            the end of that year. MLB pay is counted from {SIM_FIRST_YEAR} to {LAST_YEAR}.
+            the end of that year. MLB pay is counted from {SIM_FIRST_YEAR} to {LAST_YEAR}. Pay under
+            contracts that run past {LAST_YEAR} is not counted.
           </p>
           <p className="sim-disclaimer">
-            These players are not Finlete athletes. Finlete did not exist in 2008 and nobody made
-            these investments. This is an illustration using past careers. Past careers do not predict
+            These players are not Finlete athletes. Finlete did not exist in {SIM_FIRST_YEAR} and nobody
+            made these investments. This is an illustration using past careers. Past careers do not predict
             what any prospect will be paid. You can lose your entire investment.
           </p>
         </div>
