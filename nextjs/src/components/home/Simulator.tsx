@@ -33,7 +33,7 @@ export function Simulator() {
   }));
 
   return (
-    <section className="section sim-wrap slash-top">
+    <section className="section sim-wrap slash-top" id="simulator">
       <div className="wrap">
         <div className="sim">
           <div className="sim-head">
