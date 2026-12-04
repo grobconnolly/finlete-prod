@@ -8,7 +8,8 @@ export function MeetRob() {
     <section className="meet" id="meet">
       <div className="wrap">
         <div className="meet-photo">
-          <Image src="/img/home/rob-connolly.webp" width={480} height={480} alt="" sizes="120px" />
+          {/* Served as is: the optimizer's re-compressed copies looked soft at this size. */}
+          <Image src="/img/home/rob-connolly.webp" width={640} height={640} alt="" unoptimized />
         </div>
         <div className="meet-text">
           <h2 className="h2">Still have questions? Ask Rob.</h2>
