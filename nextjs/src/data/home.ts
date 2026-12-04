@@ -91,14 +91,6 @@ export const OFFERINGS: Offering[] = [
   },
 ];
 
-/** "Open now" chips under the hero: name and share price. */
-export const CHIPS = OFFERINGS.map((o) => ({
-  id: o.id,
-  label: o.name,
-  price: o.sharePrice,
-  href: o.href,
-}));
-
 export const SCOREBOARD: { num: string; label: string; href?: string }[] = [
   { num: "$1M+", label: "Raised for athletes" },
   { num: "1,000+", label: "Fan investments" },

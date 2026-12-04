@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CHIPS } from "@/data/home";
+import { OFFERINGS } from "@/data/home";
 
 export function Hero() {
   return (
@@ -47,16 +47,40 @@ export function Hero() {
           </figure>
         </div>
       </div>
-      <div className="hero-chips">
+      <div className="hero-open" aria-labelledby="hero-open-label">
         <div className="wrap">
-          <span className="chips-label">Open now</span>
-          <div className="chips-row">
-            {CHIPS.map((c) => (
-              <Link className="chip" key={c.id} href={c.href}>
-                {c.label} · <b>{c.price}</b>
-              </Link>
+          <h2 className="chips-label" id="hero-open-label">
+            Open now
+          </h2>
+          <ul className="open-row">
+            {OFFERINGS.map((o) => (
+              <li key={o.id}>
+                <Link className="open-tile" href={o.href}>
+                  {o.photo && (
+                    <span className={`open-thumb${o.bundle ? " group" : ""}`}>
+                      <Image
+                        src={o.photo.src}
+                        alt=""
+                        width={o.photo.width}
+                        height={o.photo.height}
+                        sizes="64px"
+                      />
+                    </span>
+                  )}
+                  <span className="open-text">
+                    <span className="open-name">{o.name}</span>
+                    <span className="open-meta">{o.meta[0]}</span>
+                    <span className="open-price">
+                      <b>{o.sharePrice}</b> a share
+                    </span>
+                  </span>
+                  <span className="open-go" aria-hidden="true">
+                    &rarr;
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>
