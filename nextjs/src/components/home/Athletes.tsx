@@ -61,7 +61,7 @@ export function Athletes() {
     <section className="section dark slash-top" id="athletes">
       <div className="wrap">
         <div className="section-head">
-          <h2 className="h2">Athletes you can invest in</h2>
+          <h2 className="h2">Athletes you can back</h2>
           <p className="lead">
             {words[open] ?? open} offering{open === 1 ? " is" : "s are"} open today.
           </p>
