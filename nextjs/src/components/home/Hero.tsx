@@ -8,7 +8,7 @@ export function Hero() {
       <div className="wrap">
         <div className="hero-grid">
           <div className="hero-copy">
-            <span className="hero-label">Backed by Finlete fans</span>
+            <span className="hero-label">Unranked when Finlete fans backed him</span>
             <h1 className="hero-h1">
               <span className="nm">Christian Zazueta.</span>
               <span className="hero-num">No. 23</span>
