@@ -9,6 +9,7 @@ import { Simulator } from "@/components/home/Simulator";
 import { Players } from "@/components/home/Players";
 import { Signup } from "@/components/home/Signup";
 import { Faq } from "@/components/home/Faq";
+import { MeetRob } from "@/components/home/MeetRob";
 import { Closing } from "@/components/home/Closing";
 import { SiteFooter } from "@/components/home/SiteFooter";
 
@@ -35,6 +36,7 @@ export default function HomePage() {
         <Players />
         <Signup />
         <Faq />
+        <MeetRob />
         <Closing />
       </main>
       <SiteFooter />
