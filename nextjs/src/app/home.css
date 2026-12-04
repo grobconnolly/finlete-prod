@@ -458,24 +458,20 @@ details[open]>summary svg{transform:rotate(45deg)}
 .simy{border:1px solid var(--rule-on-dark);border-radius:var(--r-md);background:var(--ink);padding:var(--s-5)}
 .simy-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-4);margin-bottom:var(--s-5)}
 .simy-top h3{margin:0;font-size:var(--fs-lead);font-weight:700;font-stretch:108%;line-height:1.2}
-.simy-read{margin:0;font-size:var(--fs-small);font-weight:600;font-variant-numeric:tabular-nums}
-.simy-bars{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:180px;border-bottom:1px solid var(--border-on-dark)}
-.simy-bars li{position:relative;height:100%}
-.simy-bar{appearance:none;display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;padding:0;border:0;border-radius:0;background:none;cursor:pointer}
-.simy-bar:hover{background:rgba(255,255,255,.05)}
-.simy-bar span{display:block;width:min(24px,68%);border-radius:4px 4px 0 0;background:var(--green-500);transition:height var(--t-fast),background-color var(--t-fast)}
-.simy-bar.on span,.simy-bar:hover span{background:var(--green-300)}
-.simy-yr{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-size:var(--fs-micro);color:var(--text-muted-on-dark);font-variant-numeric:tabular-nums}
+.simy-key{margin:0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);font-size:var(--fs-micro);color:var(--text-muted-on-dark)}
+.simy-key span{display:inline-flex;align-items:center;gap:var(--s-2)}
+.simy-sw{width:14px;height:10px;border-radius:2px;background:var(--green-500)}
+.simy-sw.due,.simy-years .due .simy-track span{background:repeating-linear-gradient(-45deg,var(--green-500) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--green-500)}
+.simy-years{list-style:none;margin:0 0 var(--s-5);padding:0;display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--rows),auto);column-gap:var(--s-7)}
+.simy-years li{display:grid;grid-template-columns:40px minmax(0,1fr) 72px;align-items:center;gap:var(--s-3);min-height:28px;font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+.simy-yr{color:var(--text-muted-on-dark)}
+.simy-track{display:flex;align-items:center;height:100%;border-left:1px solid var(--border-on-dark)}
+.simy-track span{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--green-500);transition:width var(--t-fast)}
+.simy-val{text-align:right;font-weight:600;white-space:nowrap}
+.simy-years .due .simy-val{font-weight:400;color:var(--text-muted-on-dark)}
+.simy-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.simy-note+.simy-note{margin-top:var(--s-2)}
 .simy-note{margin:0;font-size:var(--fs-body);color:var(--text-on-dark)}
-.simy-table{margin-top:var(--s-4);border-top:1px solid var(--rule-on-dark)}
-.simy-table summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);min-height:48px;cursor:pointer;font-size:var(--fs-small);font-weight:600;list-style:none}
-.simy-table summary::-webkit-details-marker{display:none}
-.simy-table summary::after{content:"+";font-size:1.25rem;font-weight:400;line-height:1;color:var(--green-300)}
-.simy-table[open] summary::after{content:"\2212"}
-.simy-table table{width:100%;max-width:480px;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:var(--fs-small)}
-.simy-table th,.simy-table td{padding:6px 0;border-bottom:1px solid var(--rule-on-dark);text-align:right;font-weight:400}
-.simy-table th:first-child{text-align:left}
-.simy-table thead th{font-size:var(--fs-micro);font-weight:600;color:var(--text-muted-on-dark)}
 .simy+.sim-working{margin-top:var(--s-5)}
 .sim-working+.sim-working{margin-top:var(--s-3)}
 .sim-fine{font-size:var(--fs-small);line-height:1.5;color:var(--text-muted-on-dark);max-width:96ch}
@@ -490,6 +486,6 @@ details[open]>summary svg{transform:rotate(45deg)}
 .simx-cell{display:grid;gap:2px;text-align:left}
 .simx-cell .ks{display:block;font-size:var(--fs-micro);color:var(--text-muted-on-dark)}
 .simy{padding:var(--s-4)}
-.simy-bars{height:150px}
+.simy-years{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none}
 }
-@media(prefers-reduced-motion:reduce){.simx-row,.simy-bar span{transition:none}}
+@media(prefers-reduced-motion:reduce){.simx-row,.simy-track span{transition:none}}
