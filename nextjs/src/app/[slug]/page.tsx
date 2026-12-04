@@ -56,12 +56,13 @@ export default async function AthletePage({ params }: Props) {
       <Nav />
       <main id="main">
         <AthleteHero a={a} />
-        <Terms a={a} />
-        <HowItWorks a={a} />
-        {open && a.offering?.pctOfPay ? <PayoutIllustration a={a} /> : null}
+        {/* The athlete comes before the deal: most visitors stop in the first third of the page. */}
         {a.bundle ? <BundleMembers a={a} /> : <Bio a={a} />}
         {a.statement && <Statement a={a} />}
         {a.videos?.length ? <Videos ids={a.videos} name={a.bundle ? "the bundle" : a.firstName} /> : null}
+        <Terms a={a} />
+        <HowItWorks a={a} />
+        {open && a.offering?.pctOfPay ? <PayoutIllustration a={a} /> : null}
         {a.spotlight?.length ? <Spotlight a={a} /> : null}
         {open && <Perks />}
         <OfferingFaq a={a} />
