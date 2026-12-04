@@ -1,9 +1,15 @@
 import Script from "next/script";
+import { OPEN_OFFERINGS } from "@/data/athletes";
+import { KlaviyoOnsite } from "./KlaviyoOnsite";
+
+/** Pages where the email popup never opens: the offerings a visitor can invest in right now. */
+const QUIET_PATHS = OPEN_OFFERINGS.filter((a) => a.offering?.cartUrl).map((a) => `/${a.slug}`);
 
 /**
  * The same tags finlete.com (Framer) and cart.finlete.com load, so the
  * funnel is continuous from site to checkout: Google Tag Manager served
- * through Stape, and Klaviyo's onsite script. Loaded after hydration.
+ * through Stape, loaded after hydration, and Klaviyo's onsite script, which
+ * KlaviyoOnsite holds back so the email popup does not open on arrival.
  */
 export function Analytics() {
   return (
@@ -19,11 +25,7 @@ export function Analytics() {
           style={{ display: "none", visibility: "hidden" }}
         />
       </noscript>
-      <Script
-        id="klaviyo-onsite"
-        strategy="afterInteractive"
-        src="https://static.klaviyo.com/onsite/js/Whhpe2/klaviyo.js"
-      />
+      <KlaviyoOnsite quietPaths={QUIET_PATHS} />
     </>
   );
 }
