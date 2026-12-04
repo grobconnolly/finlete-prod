@@ -19,6 +19,7 @@ import { Perks } from "@/components/athlete/Perks";
 import { OfferingFaq } from "@/components/athlete/OfferingFaq";
 import { OfferingClose } from "@/components/athlete/OfferingClose";
 import { Discussion } from "@/components/athlete/Discussion";
+import { MeetRob } from "@/components/home/MeetRob";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -66,6 +67,7 @@ export default async function AthletePage({ params }: Props) {
         {a.spotlight?.length ? <Spotlight a={a} /> : null}
         {open && <Perks />}
         <OfferingFaq a={a} />
+        <MeetRob />
         {/* The public discussion runs while an offering is open. Funded deals have none. */}
         {open && <Discussion a={a} />}
         <OfferingClose a={a} />

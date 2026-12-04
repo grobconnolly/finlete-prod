@@ -272,6 +272,8 @@
 @media(max-width:339px){.bm-card{grid-template-columns:minmax(0,1fr)}.bm-photo{max-width:140px}}
 
 /* Discussion: the Disqus thread for the offering. */
+/* Ask Rob and the discussion are both on the soft background: a rule keeps them two sections. */
+.meet+.discuss{border-top:1px solid var(--rule)}
 .discuss-box{max-width:820px;min-height:260px}
 .discuss #disqus_thread{min-height:200px}
 .discuss .note.micro{max-width:820px}
