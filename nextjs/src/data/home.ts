@@ -12,6 +12,8 @@ export const LINKS = {
   allAthletes: "/athletes",
   about: "/about",
   contact: "mailto:info@finlete.com",
+  // Rob's booking page. The "Ask Rob" section on the home page is hidden if this is empty.
+  bookRob: "https://calendly.com/finlete/meeting-with-rob-from-finlete",
   terms: "/legal/terms-of-service",
   privacy: "/legal/privacy-policy",
   edgar: "https://www.sec.gov/edgar/browse/?CIK=2010670",
