@@ -71,7 +71,8 @@ const LAST_YEAR = SIM_FIRST_YEAR + SIM_SCENARIOS[0].payByYear.length - 1;
 const CLASS_SHORT = SIM_CLASS_CAREER_PAY.filter((pay) => pay * PAID_PER_DOLLAR < 1).length;
 
 const multipleLabel = (m: number) => (m > 0 ? m.toFixed(1) + "x" : "0x");
-const rateLabel = (r: number | null) => (r === null ? "−100%" : (r * 100).toFixed(1) + "%");
+const rateLabel = (r: number | null) =>
+  r === null ? "−100%" : (r < 0 ? "−" : "") + Math.abs(r * 100).toFixed(1) + "%";
 
 export function Simulator() {
   const [inv, setInv] = useState<number>(SIM.initial);
@@ -107,7 +108,7 @@ export function Simulator() {
   if (sel.multiple === 0) {
     note = `He never reached MLB, so every year paid $0.${shown > 0 ? ` You would have lost your ${money(shown)}.` : ""}`;
   } else if (sel.paidBackYear === null) {
-    note = `The payouts never added up to your ${money(shown)}.`;
+    note = `The payouts never added up to your ${money(shown)}.${shown > 0 ? ` You would have been paid ${money(shown * sel.multiple)} in total.` : ""}`;
   } else {
     note = `The payouts passed your ${money(shown)} in ${sel.paidBackYear}.`;
   }
@@ -130,7 +131,7 @@ export function Simulator() {
             <span className="sim-tag">Illustration</span>
           </div>
           <p className="sim-intro">
-            Say Finlete gave each of these three minor leaguers $100,000 for 1% of his potential
+            Say Finlete gave each of these four prospects $100,000 for 1% of his potential
             MLB earnings: 100,000 shares at $1. How much would you have put in?
           </p>
 
