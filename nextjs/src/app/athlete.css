@@ -105,7 +105,8 @@
 /* bio and stats */
 .bio-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s-7);align-items:center}
 .bio-photo{margin:0;aspect-ratio:4 / 5;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(var(--portrait-top),var(--portrait-bottom));position:relative}
-.bio-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+/* The cutouts are tall posters with the athlete running off the right edge: fill the box so that edge is the box's edge. */
+.bio-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .bio-facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s-6)}
 .bio-facts .row-line{padding:12px 0}
 .bio-facts dd{overflow-wrap:anywhere}
@@ -120,7 +121,8 @@
 .stats-table .nm{font-weight:700;font-stretch:108%;white-space:nowrap}
 @media(max-width:960px){
 .bio-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
-.bio-photo{max-width:320px;aspect-ratio:1}
+.bio-photo{max-width:360px}
+.bio-photo.head{max-width:320px;aspect-ratio:1}
 .bio-facts{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){.stats-table th,.stats-table td{padding:10px 10px;font-size:var(--fs-small)}}
