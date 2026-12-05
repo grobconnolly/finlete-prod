@@ -51,7 +51,7 @@ export const FUNDED: Athlete[] = [
         height: 933,
         alt: "Christian Zazueta delivering a pitch",
       },
-      head: { src: "/img/athletes/zazueta-head.webp", width: 128, height: 128 },
+      head: { src: "/img/athletes/zazueta-head.webp", width: 640, height: 640 },
     },
   },
   {
