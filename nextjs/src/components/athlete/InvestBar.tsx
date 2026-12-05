@@ -5,37 +5,22 @@ import { useEffect, useState } from "react";
 import { money, type Athlete, careerOf } from "@/data/athletes";
 
 /**
- * Sticky invest footer. Hidden while the hero's invest panel (#invest) is on
- * screen, then slides up and stays for the rest of the page on every size.
+ * Sticky invest footer. Shown whenever the hero's own invest button is off
+ * screen, above or below, so one invest button is in view at a time and never two.
  */
 export function InvestBar({ a }: { a: Athlete }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    // Phones and tablets: always shown, so the invest button is one tap away from the first screen.
-    // Wider screens: shown once the hero's invest panel has scrolled off the top.
-    const mq = window.matchMedia("(max-width: 960px)");
-    const target = document.getElementById("invest");
-    let io: IntersectionObserver | null = null;
-    const apply = () => {
-      io?.disconnect();
-      io = null;
-      if (mq.matches || !target || !("IntersectionObserver" in window)) {
-        setShow(true);
-        return;
-      }
-      io = new IntersectionObserver(
-        ([entry]) => setShow(!entry.isIntersecting && entry.boundingClientRect.top < 0),
-        { threshold: 0 },
-      );
-      io.observe(target);
-    };
-    apply();
-    mq.addEventListener("change", apply);
-    return () => {
-      mq.removeEventListener("change", apply);
-      io?.disconnect();
-    };
+    const target = document.querySelector("#invest .btn-primary");
+    if (!target || !("IntersectionObserver" in window)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- nothing to watch, so the bar stays up
+      setShow(true);
+      return;
+    }
+    const io = new IntersectionObserver(([entry]) => setShow(!entry.isIntersecting), { threshold: 0 });
+    io.observe(target);
+    return () => io.disconnect();
   }, []);
 
   const o = a.offering;
