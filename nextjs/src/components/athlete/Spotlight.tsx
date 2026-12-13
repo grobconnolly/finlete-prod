@@ -4,13 +4,9 @@ export function Spotlight({ a }: { a: Athlete }) {
   const posts = a.spotlight ?? [];
   if (!posts.length) return null;
   return (
-    <section className="section soft slash-top spotlight" id="spotlight">
-      <div className="wrap">
-        <div className="section-head">
-          <h2 className="h2">On the field and in the feed</h2>
-          <p className="lead">What scouts, writers and the club have said. Posts on X, quoted in part.</p>
-        </div>
-        <ul className="posts" role="list">
+    <div className="spotlight">
+      <p className="fold-intro">What scouts, writers and the club have said. Posts on X, quoted in part.</p>
+      <ul className="posts" role="list">
           {posts.map((t) => (
             <li className="post" key={t.url}>
               <p>{t.text}</p>
@@ -25,8 +21,7 @@ export function Spotlight({ a }: { a: Athlete }) {
               </footer>
             </li>
           ))}
-        </ul>
-      </div>
-    </section>
+      </ul>
+    </div>
   );
 }

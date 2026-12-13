@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ageOn, type Athlete } from "@/data/athletes";
 
+/** The full profile and season stats. Sits in the details list, closed until asked for. */
 export function Bio({ a }: { a: Athlete }) {
   const b = a.bio;
   if (!b && !a.stats) return null;
@@ -22,39 +23,33 @@ export function Bio({ a }: { a: Athlete }) {
   const photo = a.photos.cutout ?? a.photos.head;
 
   return (
-    <section className="section bio slash-top" id="athlete">
-      <div className="wrap">
-        <div className="section-head">
-          <h2 className="h2">
-            Meet {a.firstName} {a.lastName}
-          </h2>
-          {a.asOf && <p className="lead">Facts and statistics as of {a.asOf}.</p>}
-        </div>
-        <div className="bio-grid">
-          {photo && (
-            <figure className={`bio-photo${a.photos.cutout ? "" : " head"}`}>
-              <Image
-                src={photo.src}
-                width={photo.width}
-                height={photo.height}
-                alt=""
-                sizes="(max-width: 960px) 60vw, 360px"
-              />
-            </figure>
-          )}
-          <dl className="bio-facts">
-            {facts.map(([k, v]) => (
-              <div className="row-line" key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+    <div className="bio">
+      {a.asOf && <p className="fold-intro">Facts and statistics as of {a.asOf}.</p>}
+      <div className="bio-grid">
+        {photo && (
+          <figure className={`bio-photo${a.photos.cutout ? "" : " head"}`}>
+            <Image
+              src={photo.src}
+              width={photo.width}
+              height={photo.height}
+              alt=""
+              sizes="(max-width: 960px) 60vw, 360px"
+            />
+          </figure>
+        )}
+        <dl className="bio-facts">
+          {facts.map(([k, v]) => (
+            <div className="row-line" key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
 
         {a.stats && (
           <div className="stats">
-            <h3 className="h3">{a.stats.kind === "hitting" ? "Hitting" : "Pitching"}</h3>
+            <h4 className="h3">{a.stats.kind === "hitting" ? "Hitting" : "Pitching"}</h4>
             <div className="stats-scroll">
               <table className="stats-table">
                 <thead>
@@ -87,7 +82,6 @@ export function Bio({ a }: { a: Athlete }) {
             </p>
           </div>
         )}
-      </div>
-    </section>
+    </div>
   );
 }

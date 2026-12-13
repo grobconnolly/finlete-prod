@@ -1,6 +1,11 @@
 import Link from "next/link";
 import type { Athlete } from "@/data/athletes";
+import { termCells, TermsDocs } from "./Terms";
 
+/**
+ * The deal in short: four numbers, three steps and what happens if he never
+ * reaches MLB. The full terms sit further down, closed until asked for.
+ */
 export function HowItWorks({ a }: { a: Athlete }) {
   const term = a.offering?.termYears ?? 25;
   const b = !!a.bundle;
@@ -34,6 +39,16 @@ export function HowItWorks({ a }: { a: Athlete }) {
           <h2 className="h2">How it works</h2>
           <p className="lead">This is not fantasy. This is not gambling. This is investing.</p>
         </div>
+        <dl className="scoreboard four">
+          {termCells(a)
+            .slice(0, 4)
+            .map((c) => (
+              <div className="sb-cell" key={c.label}>
+                <dd className="sb-num">{c.num}</dd>
+                <dt className="sb-label">{c.label}</dt>
+              </div>
+            ))}
+        </dl>
         <ol className="hiw-steps">
           {steps.map((s) => (
             <li key={s.n}>
@@ -52,6 +67,7 @@ export function HowItWorks({ a }: { a: Athlete }) {
             <Link href="/#how-it-works">See how Finlete works</Link>
           </span>
         </p>
+        <TermsDocs a={a} lead={<a href="#terms">Full terms</a>} />
       </div>
     </section>
   );

@@ -1,16 +1,47 @@
 "use client";
 
-import { useRef, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 
 /**
  * A <details> whose answer slides open and closed. Still a real <details>,
  * so it works without JavaScript, stays searchable, and keeps its keyboard
  * behaviour. Reduced-motion users get the native toggle.
+ *
+ * With openOnHash, a link to this element or to anything inside it (#terms,
+ * say) opens it first, in browsers that do not do that themselves.
  */
-export function AnimatedDetails({ summary, children }: { summary: ReactNode; children: ReactNode }) {
+export function AnimatedDetails({
+  summary,
+  children,
+  id,
+  className,
+  openOnHash,
+}: {
+  summary: ReactNode;
+  children: ReactNode;
+  id?: string;
+  className?: string;
+  openOnHash?: boolean;
+}) {
   const ref = useRef<HTMLDetailsElement>(null);
   const summaryRef = useRef<HTMLElement>(null);
   const anim = useRef<Animation | null>(null);
+
+  useEffect(() => {
+    if (!openOnHash) return;
+    const openForHash = () => {
+      const el = ref.current;
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      if (!el || !hash) return;
+      const target = document.getElementById(hash);
+      if (!target || !el.contains(target) || el.open) return;
+      el.open = true;
+      target.scrollIntoView();
+    };
+    openForHash();
+    window.addEventListener("hashchange", openForHash);
+    return () => window.removeEventListener("hashchange", openForHash);
+  }, [openOnHash]);
 
   function onClick(e: MouseEvent<HTMLElement>) {
     const el = ref.current;
@@ -47,7 +78,7 @@ export function AnimatedDetails({ summary, children }: { summary: ReactNode; chi
   }
 
   return (
-    <details ref={ref}>
+    <details ref={ref} id={id} className={className}>
       <summary ref={summaryRef} onClick={onClick}>
         {summary}
       </summary>
