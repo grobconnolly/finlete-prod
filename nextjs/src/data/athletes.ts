@@ -182,7 +182,8 @@ export const ATHLETES: Athlete[] = [
     level: "High-A",
     team: "Peoria Chiefs",
     // FanGraphs, 2026 updated report: org rank 8, ETA 2029, FV 45+. Promoted to High-A on 19 August 2026.
-    highlights: ["Cardinals No. 8 prospect", "Promoted to High-A in August 2026", ".828 OPS at Single-A in 2026", "Switch-hitting shortstop"],
+    // "Pick to Click": named in FanGraphs' Picks to Click article, 19 February 2026. .844 OPS is the 2026 total in the table below.
+    highlights: ["Cardinals No. 8 prospect", "Promoted to High-A in August 2026", ".844 OPS in 2026", "FanGraphs Pick to Click (2026)"],
     quote: {
       text: "If it goes good, this is like Fernando Tatis Jr. If this goes good, this is Elly De La Cruz.",
       who: "Geoff Pontes",
