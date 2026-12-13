@@ -72,7 +72,7 @@ export const OFFERINGS: Offering[] = [
     name: "Esteban Mejia",
     href: "/mejia",
     tab: "Open",
-    meta: ["Pitcher, Baltimore Orioles", "Single-A, Orioles No. 6 prospect"],
+    meta: ["Pitcher, Baltimore Orioles", "Single-A, FanGraphs Pick to Click (Feb 2026)"],
     note: "Threw 102 mph at 18 years old.",
     sharePrice: "$0.76",
     minimum: "$300.20",

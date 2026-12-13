@@ -301,7 +301,8 @@ export const ATHLETES: Athlete[] = [
     positionAbbr: "RHP",
     level: "Single-A",
     team: "Delmarva Shorebirds",
-    highlights: ["102 mph at 18 years old", "Orioles No. 6 prospect", "MLB Top 100 in 2025", "67 K in 52 IP in 2025"],
+    // "Pick to Click": named in FanGraphs' Picks to Click article, 19 February 2026, before the 2026 season.
+    highlights: ["102 mph at 18 years old", "70-grade future fastball and slider (FanGraphs)", "FanGraphs Pick to Click (Feb 2026)", "67 K in 52 IP in 2025"],
     quote: {
       text: "Armed with the body, athleticism and pitch package that allow evaluators to dream big.",
       who: "Josh Norris",
@@ -327,17 +328,21 @@ export const ATHLETES: Athlete[] = [
       throws: "Right",
       height: "6'3\"",
       weight: "175 lb",
-      orgRank: "No. 6",
+      // FanGraphs Orioles Top 63 Prospects, 14 May 2026.
+      orgRank: "No. 29 (FanGraphs, May 2026)",
       top100: "No. 84 (2025)",
     },
     stats: {
       kind: "pitching",
       columns: ["W", "L", "ERA", "G", "IP", "SO", "WHIP"],
       rows: [
-        { label: "2025", values: ["1", "4", "2.94", "14", "52.0", "67", "1.29"] },
-        { label: "Career", values: ["1", "9", "3.72", "29", "94.1", "131", "1.37"] },
+        // FanGraphs minor-league totals. Career: 132.0 IP, 84 ER, 106 H, 116 BB.
+        { label: "2024 (DSL)", values: ["0", "3", "3.25", "10", "27.2", "44", "1.19"] },
+        { label: "2025 (Complex / A)", values: ["1", "4", "2.94", "14", "52.0", "67", "1.29"] },
+        { label: "2026 (A)", values: ["0", "9", "9.80", "22", "52.1", "59", "2.33"] },
+        { label: "Career", values: ["1", "16", "5.73", "46", "132.0", "170", "1.68"] },
       ],
-      source: "finlete.com, November 2026",
+      source: "FanGraphs, 13 December 2026",
     },
     statement: [
       "I grew up in the Dominican Republic where baseball is everything. From the time I was a kid I knew this was my path, and I gave everything to make it happen.",
